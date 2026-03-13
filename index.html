@@ -1,0 +1,275 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Birthday Surprise</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+text-align:center;
+background:linear-gradient(120deg,#ff9ec4,#ffc0cb);
+color:white;
+overflow-x:hidden;
+}
+
+/* intro */
+
+#intro{
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+}
+
+/* gift */
+
+#gift{
+font-size:120px;
+cursor:pointer;
+animation:bounce 1s infinite;
+}
+
+@keyframes bounce{
+0%{transform:translateY(0)}
+50%{transform:translateY(-10px)}
+100%{transform:translateY(0)}
+}
+
+/* main */
+
+#main{
+display:none;
+padding:20px;
+}
+
+/* buttons */
+
+button{
+padding:12px 25px;
+border:none;
+border-radius:25px;
+background:#ff4081;
+color:white;
+font-size:18px;
+cursor:pointer;
+margin:10px;
+}
+
+/* slideshow */
+
+.slideshow img{
+width:220px;
+border-radius:15px;
+margin:10px;
+}
+
+/* secret messages */
+
+.secret{
+display:none;
+font-size:20px;
+margin:10px;
+}
+
+/* cake */
+
+#cake{
+font-size:100px;
+cursor:pointer;
+}
+
+/* fireworks */
+
+.firework{
+position:absolute;
+width:6px;
+height:6px;
+border-radius:50%;
+animation:explode 1s ease-out forwards;
+}
+
+@keyframes explode{
+0%{transform:scale(1);opacity:1;}
+100%{transform:scale(15);opacity:0;}
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- intro -->
+
+<div id="intro">
+
+<h1>🎁 Tap the Gift</h1>
+
+<div id="gift" onclick="openGift()">🎁</div>
+
+</div>
+
+
+<!-- main -->
+
+<div id="main">
+
+<h1>🎉 Happy Birthday da alagan 🎉</h1>
+
+<h2 BENITO✨</h2>
+
+<p id="message"></p>
+
+
+<!-- song -->
+
+<button onclick="playSong()">🎵 Song</button>
+<h2>🎵 Birthday Song</h2>
+
+<div id="spotifyPlayer" style="display:none; margin-top:15px;">
+
+<iframe style="border-radius:12px"
+src="<iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/49kvR4GkxBfMLSqR7HNMu7?utm_source=generator&theme=0" width="50%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>"
+width="300"
+height="80"
+frameBorder="0"
+allowfullscreen=""
+allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture">
+</iframe>
+
+</div>
+
+<h2>📸 Memories</h2>
+
+<div class="slideshow">
+
+<img src="https://ibb.co/s9qq7M2z.jpg" alt="image">
+<img src="https://ibb.co/Q3Qfwgsh.jpg" alt="image">
+<img src="https://ibb.co/Kpv7cqLx,jpg" alt="image">
+
+</div>
+
+
+<h2>💌 Special Messages</h2>
+
+<button onclick="showMsg(1)">Message 1</button>
+<button onclick="showMsg(2)">Message 2</button>
+<button onclick="showMsg(3)">Final Message</button>
+
+<div id="msg1" class="secret">✨ You make every moment special!</div>
+<div id="msg2" class="secret">💖 Wishing you happiness always!</div>
+<div id="msg3" class="secret">🎂 Enjoy your wonderful day!</div>
+
+
+<h2>🎂 Cut the Cake</h2>
+
+<div id="cake" onclick="cutCake()">🎂</div>
+
+<p id="cakeMsg"></p>
+
+</div>
+
+
+<!-- music -->
+
+<audio id="music">
+<source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_c8d55c3e2b.mp3?filename=happy-birthday-334876.mp3" type="audio/mpeg">
+</audio>
+
+
+<script>
+
+/* open gift */
+
+function openGift(){
+
+document.getElementById("intro").style.display="none";
+document.getElementById("main").style.display="block";
+
+typeMessage();
+
+fireworksLoop();
+
+}
+
+/* typing message */
+
+let text="Wishing you a day filled with love, laughter, and happiness! 🎉";
+
+let i=0;
+
+function typeMessage(){
+
+if(i<text.length){
+
+document.getElementById("message").innerHTML+=text.charAt(i);
+
+i++;
+
+setTimeout(typeMessage,60);
+
+}
+
+}
+
+/* song button */
+
+function playSong(){
+
+document.getElementById("music").play();
+
+}
+
+/* messages */
+
+function showMsg(n){
+
+document.getElementById("msg"+n).style.display="block";
+
+}
+
+/* cake cutting */
+
+function cutCake(){
+
+document.getElementById("cake").innerHTML="🍰";
+
+document.getElementById("cakeMsg").innerHTML="🎉 Cake Cut! Happy Birthday! 🎉";
+
+}
+
+/* fireworks */
+
+function createFirework(){
+
+let fire=document.createElement("div");
+
+fire.className="firework";
+
+fire.style.left=Math.random()*100+"vw";
+
+fire.style.top=Math.random()*100+"vh";
+
+fire.style.background="hsl("+Math.random()*360+",100%,50%)";
+
+document.body.appendChild(fire);
+
+setTimeout(()=>{fire.remove();},1000);
+
+}
+
+function fireworksLoop(){
+
+setInterval(createFirework,400);
+
+}
+
+</script>
+
+</body>
+</html>
+
